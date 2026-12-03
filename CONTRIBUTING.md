@@ -1,8 +1,9 @@
 # Contributing
 
 Keep workflows small, composable, and explicit about side effects. Changes
-should be useful in both GitHub Copilot CLI and Claude Code without private
-configuration or corporate dependencies.
+should avoid private configuration or corporate dependencies. Shared skills
+should work in both clients; runtime-specific skills must clearly declare their
+host requirements and capability-gate unavailable operations.
 
 ## Add a skill
 
@@ -15,9 +16,13 @@ configuration or corporate dependencies.
 3. Write the trigger, prerequisites, procedure, boundaries, and expected output.
    Disclose required authentication and tool access. Explain failures and
    unknowns instead of silently treating them as success.
-4. Keep skill instructions client-neutral. Document any client-specific
-   invocation or adapter separately. Use explicit user invocation for the
-   starter read-only workflow; do not add hooks, services, or scheduling.
+4. Keep shared instructions client-neutral. Document client-specific
+   invocation/host operations separately. `pr-monitor` is Copilot-app-specific
+   and orchestrates existing native scheduling only after explicit activation.
+   Do not add a daemon, hidden hook, scheduler backend, or install-time activity.
+5. Link supporting resources from `SKILL.md` with relative Markdown links so
+   structural validation can catch missing or escaped paths. Keep local resource
+   links within the skill directory.
 
 Example:
 
@@ -63,9 +68,13 @@ python -m unittest discover -s scripts -p "test_*.py"
 
 CI runs the same commands, without model calls, credentials, or third-party
 Python packages. The validator checks catalog agreement, local source paths,
-manifest metadata, registered plugins, and skill discovery/frontmatter. It
-does not validate instruction quality, guarantee client compatibility, or
+manifest metadata, registered plugins, skill discovery/frontmatter and linked
+local resources. Tests also check the monitor's fictional fixture/example shape.
+These checks do not validate instruction quality, guarantee client compatibility, or
 enforce runtime read-only behavior. Host/client permissions remain essential.
+The monitor's behavioral scenarios are manual/stub-host evaluation plans, not
+executable proof of natural-language behavior. Keep examples fictional and
+forbid live tool side effects during development.
 
 ## Safety and scope
 
@@ -74,6 +83,7 @@ enforce runtime read-only behavior. Host/client permissions remain essential.
 - Explain write actions and approval requirements. A skill is instructions,
   not a security sandbox or an authorization grant.
 - Do not imply persistent monitoring or session creation comes from a skill.
-  Future watcher/adapter work needs a separate design and explicit opt-in.
+  Native orchestration requires actual host capabilities and explicit opt-in.
+  The monitor must not install optional integrations or invent report adapters.
 - Do not add a license without the repository owner's decision. Licensing
   remains undecided.

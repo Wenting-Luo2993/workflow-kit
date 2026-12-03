@@ -128,6 +128,25 @@ class ValidateTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "at least one skill"):
             validate(self.root)
 
+    def test_linked_skill_resources(self):
+        content = self.skill.read_text(encoding="utf-8")
+        for target in ("missing.md", "../outside.md"):
+            with self.subTest(target=target):
+                self.skill.write_text(
+                    content + f"\n[Resource]({target})\n", encoding="utf-8"
+                )
+                with self.assertRaises(ValueError):
+                    validate(self.root)
+        resource = self.skill.parent / "references" / "guide.md"
+        resource.parent.mkdir()
+        resource.write_text("# Guide\n", encoding="utf-8")
+        self.skill.write_text(
+            content + "\n[Guide](references/guide.md#section)\n"
+            "[Docs](https://example.invalid/docs)\n",
+            encoding="utf-8",
+        )
+        self.assertEqual(validate(self.root), (1, 1))
+
 
 if __name__ == "__main__":
     unittest.main()

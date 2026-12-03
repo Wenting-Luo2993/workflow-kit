@@ -3,6 +3,6 @@
   "author": {
     "name": "Wenting-Luo2993"
   },
-  "version": "0.1.0",
-  "description": "On-demand, read-only pull request review and CI triage."
+  "version": "0.2.0",
+  "description": "Read-only PR triage and context-first Copilot app monitoring instructions."
 }

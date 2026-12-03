@@ -1,0 +1,26 @@
+{
+  "_note": "Fictional checklist, not a deployable config or an authorization grant. Derive reliable values from session context; ask only for gaps.",
+  "runtime": "copilot-app",
+  "provider": "github",
+  "report_surface": "copilot-pages",
+  "cadence_minutes": 30,
+  "time_zone": "ask-if-not-known",
+  "window_end": "explicit-time-with-zone-or-explicit-indefinite",
+  "owner_scope_policy": "disabled-until-explicit-opt-in",
+  "enrollments": [
+    {
+      "pr_url": "https://github.com/example-org/example-repo/pull/42",
+      "owner_session_id": "resolve-through-app",
+      "owner_app_url": "use-returned-app-url-only"
+    }
+  ],
+  "alternate_provider_example": {
+    "provider": "azure-devops",
+    "pr_url": "https://dev.azure.com/example-org/example-project/_git/example-repo/pullrequest/42"
+  },
+  "report_choices": [
+    "copilot-pages",
+    "claude-artifacts",
+    "chat-only-if-explicitly-selected"
+  ]
+}

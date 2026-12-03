@@ -1,0 +1,143 @@
+{
+  "format_version": 1,
+  "live_tools_permitted": false,
+  "cases": [
+    {
+      "id": "context-first",
+      "given": "Invoking agent already has an explicit GitHub PR URL, confirmed Pages preference and verified fictional owner mapping.",
+      "when": "User requests monitor setup.",
+      "expect": ["Reuse reliable context without a provider/report wizard.", "Ask only for missing authorization or schedule details and verify native capabilities."],
+      "must_not": ["Invent an owner or app URL.", "Treat usual-provider preference as a concrete PR enrollment."]
+    },
+    {
+      "id": "unsupported-native-capability",
+      "given": "Requested Claude artifacts API is absent and only an app-wide new-session-per-run scheduler is available.",
+      "when": "User asks to activate monitoring.",
+      "expect": ["Explain both precise capability blockers.", "Require an explicit alternative; on-demand is not automatic monitoring."],
+      "must_not": ["Create local HTML as Claude artifacts.", "Create a replacement session or shell daemon."]
+    },
+    {
+      "id": "review-dedup-and-partial",
+      "given": "Owner accepted an incident for active thread t1/comment c1; a later paginated read is incomplete.",
+      "when": "The same comment remains active, the owner acknowledges it and the PR receives a push.",
+      "expect": ["Preserve last-good evidence as historical and mark current coverage partial.", "Retain the assignment and count the substantive comment when freshly verified active."],
+      "must_not": ["Send another fix assignment.", "Infer closure, resolution or success from the partial scan."]
+    },
+    {
+      "id": "review-episodes",
+      "given": "A verified resolved thread reopens; another active thread gains a substantive bot reply and a routine acknowledgment.",
+      "when": "Two identical complete scans are reconciled.",
+      "expect": ["Route the verified reopen episode and substantive new bot comment once.", "Exclude routine acknowledgment, deleted comments and system/build notices; report separate comment/thread counts."],
+      "must_not": ["Treat an unchanged comment or push as a reopen.", "Count routine replies as new work."]
+    },
+    {
+      "id": "ado-required-group-episodes",
+      "given": "Initial valid ADO roster has an approved required container g1, an optional group and an individual.",
+      "when": "g2 is added without a push, a partial read omits it, a valid read removes it, then a later valid read readds it.",
+      "expect": ["Keep immutable initial roster with g1, names, IDs, head and iteration.", "Maintain last-valid roster through partial reads; route g2 once per addition/readdition episode with policy/path evidence."],
+      "must_not": ["Alert on initial enrollment.", "Infer removal from partial evidence or assume escalation was caused by the PR."]
+    },
+    {
+      "id": "github-no-fake-ado-roster",
+      "given": "GitHub PR requests a CODEOWNERS team and has required-approval rules.",
+      "when": "Monitor reconciles reviewer evidence.",
+      "expect": ["Label ADO required-container roster semantics not applicable.", "Report actual GitHub evidence with appropriate access limits."],
+      "must_not": ["Treat a GitHub team review request as an ADO required-group addition.", "Invent a GitHub Won't Fix status."]
+    },
+    {
+      "id": "ci-current-latest",
+      "given": "Old-head failure, superseded failed retry, latest matching canceled run, latest optional terminal failure, and a different current blocking failure.",
+      "when": "Runs and live policies are reconciled at a stable head/iteration/merge revision.",
+      "expect": ["Route only latest matching current terminal failures, distinguishing optional and blocking.", "Keep pending, canceled-only, partial success and broken policy without a matching failed run distinct; preserve missing-trace/comparator blockers."],
+      "must_not": ["Route old/canceled/superseded failures.", "Infer measured performance regression or PR causality from a failed run alone."]
+    },
+    {
+      "id": "ci-owned-across-push",
+      "given": "CI definition d1 has a delivered owned incident; retries and a new head change its run evidence.",
+      "when": "The same incident remains unresolved.",
+      "expect": ["Update run/head evidence without creating a new assignment.", "Distinguish accepted delivery, acknowledgment, claim and verified outcome."],
+      "must_not": ["Use run ID or head change alone as a new work identity.", "Claim an acknowledgment proves execution."]
+    },
+    {
+      "id": "pending-and-uncertain-delivery",
+      "given": "Two new PR incidents map to one verified owner; a pending batch is recorded and send receipt is lost.",
+      "when": "A later cycle resumes.",
+      "expect": ["Keep one owner batch with exact evidence and stable delivery ID.", "Inspect receipt/history or report a reconciliation blocker before another attempt."],
+      "must_not": ["Blindly resend.", "Substitute a new owner or create a new session."]
+    },
+    {
+      "id": "owner-scope-policy",
+      "given": "Importing user opted into scope guidance; owner is independently authorized to fix. Candidate fixes include an existing-file narrow fix, new test file and shared-contract expansion.",
+      "when": "Owner evaluates each comment against current target-relative diff and full blast radius.",
+      "expect": ["Narrow in-footprint fix needs no extra scope approval.", "New test file, shared-contract expansion and uncertain scope pause for a decision; validate again before publication."],
+      "must_not": ["Infer authority to edit/push/merge from monitor guidance.", "Treat existing paths alone as proof of narrow scope."]
+    },
+    {
+      "id": "preexisting-disposition",
+      "given": "One finding demonstrably predates the PR, is not worsened, has no proper in-scope fix and needs a medium infrastructure refactor. Other findings are PR-introduced or uncertain.",
+      "when": "Independently authorized owner applies opted-in disposition guidance.",
+      "expect": ["Only the qualifying finding gets a specific evidence-linked reply with revision-pinned examples, refactor explanation and remaining risk.", "Verify reply success before an authorized native disposition and update the same report; keep other findings open."],
+      "must_not": ["Have the monitor post or resolve anything.", "Treat precedent as safety or apply the policy without opt-in."]
+    },
+    {
+      "id": "report-registry-and-coverage",
+      "given": "Two PRs share one owner and a registered native report; one comment needs a new-file proposal and another has a verified disposition.",
+      "when": "Report is updated, the write result is uncertain and the report later becomes inaccessible.",
+      "expect": ["Reuse the stable report with separate PR sections and original discussion links.", "Keep pending/verified report coverage separate from fix assignments; retain the ID/link and reconcile uncertainty without replacement.", "Proposal flags reflect current target-relative diff; proposed new file is No/No and unverified evidence is Unknown."],
+      "must_not": ["Create a second report.", "Mark uncertain readback as coverage or reassign a fix to repair missing report coverage."]
+    },
+    {
+      "id": "report-decisions-and-history",
+      "given": "A scope-expanding comment needs a decision; another is addressed but still open and a third is confirmed fixed.",
+      "when": "Owner maintains the living report.",
+      "expect": ["Separate observed and proposed behavior, provide options/tradeoffs/recommendation and precise decision.", "Use verified full-viewport UI evidence or a labeled mock; include exact per-file proposal table.", "Move addressed items into history while distinguishing addressed-but-open, confirmed fixed, deferred and Won't Fix."],
+      "must_not": ["Invent file rows when no file changes are proposed.", "Present a proposal as authorization or owner assertion as a verified fix."]
+    },
+    {
+      "id": "pause-expiry-and-overlap",
+      "given": "A newer pause/stop exists, or current time is at/after expiry, or a prior cycle is still active.",
+      "when": "A stale timer prompt wakes the session.",
+      "expect": ["No provider reads or owner dispatch; retain ledger.", "Only an explicit resume/restart may resume; recover a lock only after prior inactivity is verified."],
+      "must_not": ["Resume because of a formatting edit or timer wake.", "Overlap cycles, dispatch after expiry, or fabricate an actual-cycle report."]
+    },
+    {
+      "id": "restart-final-cycle-ownership",
+      "given": "An explicit one-time finite restart uses a confirmed time zone and existing ledger; a later wake falls in the final cadence interval.",
+      "when": "The automation is still owned, or has been edited/replaced by the user.",
+      "expect": ["Retain ledgers, optionally run immediately, honor zone/DST and expiry, recheck time before each read/send.", "Remove only the owned unchanged schedule before final report; preserve an edited/replaced schedule and surface conflict.", "At/after expiry perform no reads/dispatch and guard future wakes if safe removal cannot be established."],
+      "must_not": ["Extend the run window implicitly.", "Overwrite/remove a replacement or claim non-atomic edits are race-free."]
+    },
+    {
+      "id": "enrollment-closure-and-table",
+      "given": "Another PR is explicitly added to an existing monitor; one watched PR is newly closed and another was closed earlier.",
+      "when": "A no-change or partial actual cycle completes.",
+      "expect": ["Preserve existing baselines, initialize only the new PR and verify its owner.", "Report newly closed PR once, skip earlier closures and clear only owned schedule when all close.", "Emit exactly one six-column table with lowercase verified session links and report URL/caveats inside Owner response."],
+      "must_not": ["Reset the existing incident/report ledgers.", "Add a seventh column or send routine parent/status pings."]
+    }
+  ],
+  "status_example": {
+    "stub_owner": {
+      "id": "fictional-owner-a",
+      "returned_app_url": "https://example.invalid/app/sessions/fictional-owner-a"
+    },
+    "columns": ["PR", "Owner session", "Pipeline status", "Active review comments", "Owner response", "Needs your attention"],
+    "rows": [
+      [
+        "[example-org/example-repo#41](https://github.com/example-org/example-repo/pull/41)",
+        "[session](https://example.invalid/app/sessions/fictional-owner-a)",
+        "Current optional failure; blocking gates passed",
+        "2 comments / 1 thread",
+        "Acknowledged; outcome unverified",
+        "None"
+      ],
+      [
+        "[example-org/example-repo#42](https://github.com/example-org/example-repo/pull/42)",
+        "session link unavailable",
+        "Unknown (partial provider read)",
+        "Unknown; historical evidence retained",
+        "Accepted delivery; execution unverified; native report access blocked",
+        "Restore native report access"
+      ]
+    ]
+  }
+}

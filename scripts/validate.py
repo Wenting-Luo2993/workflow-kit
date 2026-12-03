@@ -53,7 +53,8 @@ def metadata(value, label):
 
 
 def validate_skill(path):
-    lines = path.read_text(encoding="utf-8").splitlines()
+    content = path.read_text(encoding="utf-8")
+    lines = content.splitlines()
     require(lines and lines[0] == "---", f"{path}: missing frontmatter")
     try:
         end = lines.index("---", 1)
@@ -83,6 +84,12 @@ def validate_skill(path):
         any(line.strip() and not line.startswith("#") for line in lines[end + 1 :]),
         f"{path}: missing skill instructions",
     )
+    for target in re.findall(r"\[[^\]]+\]\(([^)\s]+)\)", content):
+        if "://" in target or target.startswith("#"):
+            continue
+        resource = path.parent / target.split("#", 1)[0]
+        inside(resource, path.parent)
+        require(resource.is_file(), f"{path}: missing linked resource {target}")
 
 
 def validate(root=ROOT):
