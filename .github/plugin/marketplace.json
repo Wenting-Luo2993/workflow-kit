@@ -1,0 +1,15 @@
+{
+  "name": "workflow-kit",
+  "description": "Composable agent skills and plugins for simpler developer workflows.",
+  "owner": {
+    "name": "Wenting-Luo2993"
+  },
+  "plugins": [
+    {
+      "name": "pr-workflows",
+      "source": "./plugins/pr-workflows",
+      "description": "On-demand, read-only pull request review and CI triage.",
+      "version": "0.1.0"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "pr-workflows",
+  "author": {
+    "name": "Wenting-Luo2993"
+  },
+  "version": "0.1.0",
+  "description": "On-demand, read-only pull request review and CI triage."
+}
